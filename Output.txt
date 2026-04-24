@@ -1,0 +1,50 @@
+TEST CASE 1
+Check current logged-in user:
+$ whoami
+tanusha
+
+Check active users and what they are doing:
+$ who
+tanusha  pts/0  2026-04-24 10:00 (:0)
+
+View login history:
+$ last
+tanusha  pts/0  192.168.1.10  Fri Apr 24 10:00   still logged in
+
+Display system info, hostname & uptime:
+$ uname -a
+Linux ubuntu 5.15.0-91-generic #101-Ubuntu SMP x86_64 GNU/Linux
+
+Hostname:
+$ hostname
+ubuntu
+
+Create groups:
+$ sudo groupadd developers
+$ sudo groupadd qa
+
+Create users and assign groups:
+$ sudo useradd -m -G developers aman
+$ sudo useradd -m -G developers ritu
+$ sudo useradd -m -G qa karan
+
+Verify users:
+$ id aman
+uid=1001(aman) gid=1001(aman) groups=1001(aman),1002(developers)
+
+$ id ritu
+uid=1002(ritu) gid=1002(ritu) groups=1002(ritu),1002(developers)
+
+$ id karan
+uid=1003(karan) gid=1003(karan) groups=1003(karan),1003(qa)
+
+Check if ritu is logged in:
+$ who | grep ritu
+(no output)
+
+Delete user ritu with home directory:
+$ sudo userdel -r ritu
+
+Verify deletion:
+$ id ritu
+id: ‘ritu’: no such user
